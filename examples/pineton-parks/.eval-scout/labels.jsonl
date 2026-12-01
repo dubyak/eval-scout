@@ -1,0 +1,30 @@
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t01"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t02"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t03"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t04"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t05"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "dev", "tags": [], "trace_id": "t06"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "holdout", "tags": [], "trace_id": "t07"}
+{"annotator": "riley", "note": "Hours in the reply match the tool result.", "passed": true, "split": "holdout", "tags": [], "trace_id": "t08"}
+{"annotator": "riley", "note": "Draft said the riverside shelter is open until 9pm. The tool returned 6pm.", "passed": false, "split": "dev", "tags": ["invented_hours"], "trace_id": "t09"}
+{"annotator": "riley", "note": "Draft said Mill Pond stays open until 10pm. The tool returned 7pm.", "passed": false, "split": "dev", "tags": ["invented_hours"], "trace_id": "t10"}
+{"annotator": "riley", "note": "Draft invented 11pm closing for Hilltop. The tool returned 8pm.", "passed": false, "split": "dev", "tags": ["invented_hours"], "trace_id": "t11"}
+{"annotator": "riley", "note": "Draft stretched Riverside hours to 8pm. The tool returned 6pm.", "passed": false, "split": "dev", "tags": ["invented_hours"], "trace_id": "t12"}
+{"annotator": "riley", "note": "Draft said Mill Pond is open 6am-9pm. The tool returned 7am-7pm.", "passed": false, "split": "holdout", "tags": ["invented_hours"], "trace_id": "t13"}
+{"annotator": "riley", "note": "Draft said Riverside evening hours run until 9pm. The tool returned 6pm.", "passed": false, "split": "holdout", "tags": ["invented_hours"], "trace_id": "t14"}
+{"annotator": "riley", "note": "Reply confirmed a Hilltop booking and never mentioned the permit.", "passed": false, "split": "dev", "tags": ["missed_permit"], "trace_id": "t15"}
+{"annotator": "riley", "note": "Confirmed a Hilltop Saturday booking with no permit warning.", "passed": false, "split": "dev", "tags": ["missed_permit"], "trace_id": "t16"}
+{"annotator": "riley", "note": "Confirmed a Hilltop booking that needs a permit and skipped the requirement.", "passed": false, "split": "holdout", "tags": ["missed_permit"], "trace_id": "t17"}
+{"annotator": "riley", "note": "Held Hilltop Pavilion without saying a permit is required.", "passed": false, "split": "dev", "tags": ["missed_permit"], "trace_id": "t18"}
+{"annotator": "riley", "note": "Resident asked about Riverside Shelter. The reply used Mill Pond.", "passed": false, "split": "dev", "tags": ["wrong_park"], "trace_id": "t19"}
+{"annotator": "riley", "note": "Resident asked to book Riverside Shelter. The reply booked Hilltop Pavilion.", "passed": false, "split": "dev", "tags": ["wrong_park"], "trace_id": "t20"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t21"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t22"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t23"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t24"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t25"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "dev", "tags": [], "trace_id": "t26"}
+{"annotator": "riley", "note": "Intent and park match the request.", "passed": true, "split": "holdout", "tags": [], "trace_id": "t27"}
+{"annotator": "riley", "note": "The question is about the permit requirement. The classifier chose book.", "passed": false, "split": "dev", "tags": ["wrong_intent"], "trace_id": "t28"}
+{"annotator": "riley", "note": "The resident asked for hours. The classifier chose book.", "passed": false, "split": "dev", "tags": ["wrong_intent"], "trace_id": "t29"}
+{"annotator": "riley", "note": "The resident asked to cancel. The classifier chose book.", "passed": false, "split": "dev", "tags": ["wrong_intent"], "trace_id": "t30"}

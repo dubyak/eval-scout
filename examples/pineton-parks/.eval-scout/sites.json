@@ -1,0 +1,130 @@
+[
+  {
+    "evidence": [
+      "prompt template `CLASSIFY_PROMPT`"
+    ],
+    "has_eval": false,
+    "id": "caeb849ade13",
+    "kind": "prompt",
+    "loc": {
+      "line": 13,
+      "path": "app.py",
+      "symbol": "CLASSIFY_PROMPT"
+    },
+    "prompt_ref": {
+      "line": 13,
+      "path": "app.py",
+      "symbol": "CLASSIFY_PROMPT"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "prompt template `REPLY_PROMPT`"
+    ],
+    "has_eval": false,
+    "id": "619c977949e8",
+    "kind": "prompt",
+    "loc": {
+      "line": 19,
+      "path": "app.py",
+      "symbol": "REPLY_PROMPT"
+    },
+    "prompt_ref": {
+      "line": 19,
+      "path": "app.py",
+      "symbol": "REPLY_PROMPT"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "tool schema dict with name and parameters"
+    ],
+    "has_eval": false,
+    "id": "b5b74fc68587",
+    "kind": "tool",
+    "loc": {
+      "line": 28,
+      "path": "app.py",
+      "symbol": "TOOLS"
+    },
+    "prompt_ref": null,
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai call `client.chat.completions.create`"
+    ],
+    "has_eval": false,
+    "id": "f0e1a4c8f915",
+    "kind": "llm_call",
+    "loc": {
+      "line": 98,
+      "path": "app.py",
+      "symbol": "classify_intent"
+    },
+    "prompt_ref": null,
+    "sdk": "openai"
+  },
+  {
+    "evidence": [
+      "parses model output with `json.loads`"
+    ],
+    "has_eval": false,
+    "id": "86ed0a670f53",
+    "kind": "parser",
+    "loc": {
+      "line": 102,
+      "path": "app.py",
+      "symbol": "classify_intent"
+    },
+    "prompt_ref": null,
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai call `client.chat.completions.create`"
+    ],
+    "has_eval": true,
+    "id": "bb63c76fe1e6",
+    "kind": "llm_call",
+    "loc": {
+      "line": 112,
+      "path": "app.py",
+      "symbol": "draft_reply"
+    },
+    "prompt_ref": null,
+    "sdk": "openai"
+  },
+  {
+    "evidence": [
+      "call passes a tools= argument"
+    ],
+    "has_eval": true,
+    "id": "61920bae1ea3",
+    "kind": "tool",
+    "loc": {
+      "line": 112,
+      "path": "app.py",
+      "symbol": "draft_reply"
+    },
+    "prompt_ref": null,
+    "sdk": "openai"
+  },
+  {
+    "evidence": [
+      "parses model output with `json.loads`"
+    ],
+    "has_eval": true,
+    "id": "beb1f06ca9b9",
+    "kind": "parser",
+    "loc": {
+      "line": 117,
+      "path": "app.py",
+      "symbol": "draft_reply"
+    },
+    "prompt_ref": null,
+    "sdk": null
+  }
+]

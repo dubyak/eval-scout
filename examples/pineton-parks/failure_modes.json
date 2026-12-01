@@ -1,0 +1,69 @@
+[
+  {
+    "id": "invented_hours",
+    "name": "Invented hours",
+    "definition": "The reply states opening hours that were not returned by lookup_hours.",
+    "site_ids": [
+      "bb63c76fe1e6"
+    ],
+    "trace_ids": [
+      "t09",
+      "t10",
+      "t11",
+      "t12",
+      "t13",
+      "t14"
+    ],
+    "count": 6,
+    "horizon": "regression",
+    "chosen": true
+  },
+  {
+    "id": "missed_permit",
+    "name": "Missed permit",
+    "definition": "The reply confirms a booking that requires a permit without telling the resident.",
+    "site_ids": [
+      "bb63c76fe1e6"
+    ],
+    "trace_ids": [
+      "t15",
+      "t16",
+      "t17",
+      "t18"
+    ],
+    "count": 4,
+    "horizon": "regression",
+    "chosen": true
+  },
+  {
+    "id": "wrong_park",
+    "name": "Wrong park",
+    "definition": "The reply names or books a different park than the one the resident asked about.",
+    "site_ids": [
+      "bb63c76fe1e6"
+    ],
+    "trace_ids": [
+      "t19",
+      "t20"
+    ],
+    "count": 2,
+    "horizon": "regression",
+    "chosen": false
+  },
+  {
+    "id": "wrong_intent",
+    "name": "Wrong intent",
+    "definition": "The classifier assigns book when the resident asked about hours, a permit, or a cancellation.",
+    "site_ids": [
+      "f0e1a4c8f915"
+    ],
+    "trace_ids": [
+      "t28",
+      "t29",
+      "t30"
+    ],
+    "count": 3,
+    "horizon": "regression",
+    "chosen": false
+  }
+]

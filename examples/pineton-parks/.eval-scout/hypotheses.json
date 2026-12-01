@@ -1,0 +1,44 @@
+[
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "The reply states opening hours that were not returned by lookup_hours.",
+    "site_id": "bb63c76fe1e6"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "The reply confirms a booking that requires a permit without telling the resident.",
+    "site_id": "bb63c76fe1e6"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "When two parks are named, the reply books or describes the wrong one.",
+    "site_id": "bb63c76fe1e6"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": false,
+    "failure": "The reply invents a reservation number or confirmation id.",
+    "site_id": "bb63c76fe1e6"
+  },
+  {
+    "check_kind": "judge",
+    "confirmed": false,
+    "failure": "The reply ignores a cancellation and treats it as a new booking.",
+    "site_id": "bb63c76fe1e6"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "The classifier picks book when the resident asked about hours, permits, or a cancellation.",
+    "site_id": "f0e1a4c8f915"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": false,
+    "failure": "The classifier drops the park name when two locations appear.",
+    "site_id": "f0e1a4c8f915"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "below_n": true,
+    "eval_id": "invented_hours_assert",
+    "n": 4,
+    "n_negative": 2,
+    "n_positive": 2,
+    "note": "Sample too small to clear the bar (need 20 per class; got 2 failures and 2 passes).",
+    "passes_bar": false,
+    "tnr": 1.0,
+    "tpr": 1.0
+  },
+  {
+    "below_n": true,
+    "eval_id": "missed_permit_assert",
+    "n": 3,
+    "n_negative": 2,
+    "n_positive": 1,
+    "note": "Sample too small to clear the bar (need 20 per class; got 1 failures and 2 passes).",
+    "passes_bar": false,
+    "tnr": 1.0,
+    "tpr": 1.0
+  }
+]
