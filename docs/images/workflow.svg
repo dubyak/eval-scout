@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="560" rx="16" fill="#FAF8F3"/>
+  <rect x="1" y="1" width="1118" height="558" rx="15" fill="none" stroke="#E5E0D5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="44" y="46" font-size="13" font-weight="700" letter-spacing="1.2" fill="#0F766E">TRACE-FIRST EVAL PIPELINE</text>
+  <text x="44" y="75" font-size="24" font-weight="700" fill="#18222F">Eval Scout</text>
+  <text x="44" y="99" font-size="14" fill="#526071">Rank risky LLM call sites, inspect real traces first, validate every detector on holdout, and export runnable tests.</text>
+
+  <!-- Card 1: Scan & Rank -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="130" width="236" height="198" rx="12" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.5"/>
+  </g>
+  <rect x="44" y="130" width="236" height="40" rx="12" fill="#18222F"/>
+  <rect x="44" y="158" width="236" height="12" fill="#18222F"/>
+  <text x="62" y="155" font-size="13" font-weight="700" fill="#FFFFFF">1. Scan &amp; Rank</text>
+  <text x="62" y="192" font-size="11.5" font-weight="600" fill="#0F766E">scan · rank · hypothesize</text>
+  <g font-size="12" fill="#334155">
+    <circle cx="66" cy="218" r="3" fill="#18222F"/>
+    <text x="78" y="222">Python + TypeScript/JS</text>
+    <circle cx="66" cy="246" r="3" fill="#18222F"/>
+    <text x="78" y="250">OpenAI, Anthropic, Vercel,</text>
+    <text x="78" y="266">Agents SDK, LangChain</text>
+    <circle cx="66" cy="292" r="3" fill="#18222F"/>
+    <text x="78" y="296">Blast-radius risk ranking</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="283" y1="229" x2="302" y2="229" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Card 2: Import & Annotate -->
+  <g filter="url(#shadow)">
+    <rect x="308" y="130" width="236" height="198" rx="12" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.5"/>
+  </g>
+  <rect x="308" y="130" width="236" height="40" rx="12" fill="#0F766E"/>
+  <rect x="308" y="158" width="236" height="12" fill="#0F766E"/>
+  <text x="326" y="155" font-size="13" font-weight="700" fill="#FFFFFF">2. Trace &amp; Label</text>
+  <text x="326" y="192" font-size="11.5" font-weight="600" fill="#0F766E">import · sample · annotate</text>
+  <g font-size="12" fill="#334155">
+    <circle cx="330" cy="218" r="3" fill="#0F766E"/>
+    <text x="342" y="222">JSONL or Arize Phoenix</text>
+    <circle cx="330" cy="246" r="3" fill="#0F766E"/>
+    <text x="342" y="250">Local keyboard web UI</text>
+    <text x="342" y="266">(p/f triage, 1-6 tags)</text>
+    <circle cx="330" cy="292" r="3" fill="#0F766E"/>
+    <text x="342" y="296">Auto 80/20 dev/holdout</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="547" y1="229" x2="566" y2="229" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Card 3: Cluster & Draft -->
+  <g filter="url(#shadow)">
+    <rect x="572" y="130" width="236" height="198" rx="12" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.5"/>
+  </g>
+  <rect x="572" y="130" width="236" height="40" rx="12" fill="#D97742"/>
+  <rect x="572" y="158" width="236" height="12" fill="#D97742"/>
+  <text x="590" y="155" font-size="13" font-weight="700" fill="#FFFFFF">3. Cluster &amp; Draft</text>
+  <text x="590" y="192" font-size="11.5" font-weight="600" fill="#C2410C">cluster · draft (dev only)</text>
+  <g font-size="12" fill="#334155">
+    <circle cx="594" cy="218" r="3" fill="#D97742"/>
+    <text x="606" y="222">Groups real trace failures</text>
+    <circle cx="594" cy="246" r="3" fill="#D97742"/>
+    <text x="606" y="250">Drafts code assertions</text>
+    <text x="606" y="266">and scoped LLM judges</text>
+    <circle cx="594" cy="292" r="3" fill="#D97742"/>
+    <text x="606" y="296">Cached local CLI runs</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="811" y1="229" x2="830" y2="229" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Card 4: Validate & Export -->
+  <g filter="url(#shadow)">
+    <rect x="836" y="130" width="236" height="198" rx="12" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.5"/>
+  </g>
+  <rect x="836" y="130" width="236" height="40" rx="12" fill="#2563EB"/>
+  <rect x="836" y="158" width="236" height="12" fill="#2563EB"/>
+  <text x="854" y="155" font-size="13" font-weight="700" fill="#FFFFFF">4. Validate &amp; Export</text>
+  <text x="854" y="192" font-size="11.5" font-weight="600" fill="#1D4ED8">validate · export · report</text>
+  <g font-size="12" fill="#334155">
+    <circle cx="858" cy="218" r="3" fill="#2563EB"/>
+    <text x="870" y="222">Scores holdout split only</text>
+    <circle cx="858" cy="246" r="3" fill="#2563EB"/>
+    <text x="870" y="250">TPR, TNR, small-n flags</text>
+    <text x="870" y="266">&amp; disagreeing trace IDs</text>
+    <circle cx="858" cy="292" r="3" fill="#2563EB"/>
+    <text x="870" y="296">pytest, Promptfoo, HTML</text>
+  </g>
+
+  <!-- Split Isolation Band -->
+  <rect x="44" y="352" width="500" height="78" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+  <text x="66" y="378" font-size="12" font-weight="700" letter-spacing="0.6" fill="#C2410C">DEV SPLIT (80%)</text>
+  <text x="66" y="400" font-size="12.5" fill="#334155">Open coding, clustering failure modes, and drafting evals.</text>
+  <text x="66" y="418" font-size="11.5" fill="#64748B">Strictly isolated from validation metrics so detectors never overfit.</text>
+
+  <rect x="572" y="352" width="500" height="78" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+  <text x="594" y="378" font-size="12" font-weight="700" letter-spacing="0.6" fill="#0F766E">HOLDOUT SPLIT (20%)</text>
+  <text x="594" y="400" font-size="12.5" fill="#334155">Per-mode human ground truth for TPR / TNR calibration.</text>
+  <text x="594" y="418" font-size="11.5" fill="#64748B">Evals below bar are stamped # NOT VALIDATED in exported files.</text>
+
+  <!-- Bottom Strip -->
+  <rect x="44" y="456" width="1028" height="64" rx="10" fill="#F1EFEA" stroke="#DDD6C7" stroke-width="1.2"/>
+  <text x="68" y="492" font-size="12" font-weight="700" letter-spacing="0.8" fill="#526071">BUILT FOR</text>
+
+  <rect x="164" y="473" width="190" height="30" rx="6" fill="#FFFFFF" stroke="#DDD6C7"/>
+  <text x="259" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#18222F">Python 3.12+ Stdlib Only</text>
+
+  <rect x="372" y="473" width="234" height="30" rx="6" fill="#FFFFFF" stroke="#DDD6C7"/>
+  <text x="489" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#18222F">Claude Code / Codex / Cursor</text>
+
+  <rect x="624" y="473" width="204" height="30" rx="6" fill="#FFFFFF" stroke="#DDD6C7"/>
+  <text x="726" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#18222F">Arize Phoenix &amp; JSONL</text>
+
+  <rect x="846" y="473" width="206" height="30" rx="6" fill="#FFFFFF" stroke="#DDD6C7"/>
+  <text x="949" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#18222F">pytest · Promptfoo · HTML</text>
+</svg>
