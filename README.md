@@ -6,6 +6,8 @@ Other tools jump from your code to a generated eval suite. I want the opposite o
 
 A longer worked example of that method is in my [evals case study](https://github.com/dubyak/evals-case-study). My site is [will-kendall.dev](https://will-kendall.dev).
 
+![Eval Scout local web annotator](docs/images/annotator.png)
+
 ## What v1 does
 
 Everything runs on Python 3.12+ using only the standard library, with no install step and no paid API keys required.
