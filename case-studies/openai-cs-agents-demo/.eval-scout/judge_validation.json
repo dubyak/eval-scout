@@ -1,0 +1,52 @@
+[
+  {
+    "below_n": true,
+    "disagreements": [
+      "cs44 (FN)"
+    ],
+    "eval_id": "ghost_baggage_handoff_assert",
+    "n": 12,
+    "n_negative": 9,
+    "n_positive": 3,
+    "note": "Sample too small to clear the bar (need 20 per class; got 3 failures and 9 passes).",
+    "passes_bar": false,
+    "tnr": 1.0,
+    "tpr": 0.6666666666666666
+  },
+  {
+    "below_n": true,
+    "disagreements": [],
+    "eval_id": "unsolicited_booking_mutation_assert",
+    "n": 12,
+    "n_negative": 10,
+    "n_positive": 2,
+    "note": "Sample too small to clear the bar (need 20 per class; got 2 failures and 10 passes).",
+    "passes_bar": false,
+    "tnr": 1.0,
+    "tpr": 1.0
+  },
+  {
+    "below_n": true,
+    "disagreements": [],
+    "eval_id": "compensation_without_policy_lookup_assert",
+    "n": 12,
+    "n_negative": 10,
+    "n_positive": 2,
+    "note": "Sample too small to clear the bar (need 20 per class; got 2 failures and 10 passes).",
+    "passes_bar": false,
+    "tnr": 1.0,
+    "tpr": 1.0
+  },
+  {
+    "below_n": false,
+    "disagreements": [],
+    "eval_id": "guardrail_false_refusal_judge",
+    "n": 12,
+    "n_negative": 0,
+    "n_positive": 0,
+    "note": "No LLM backend provided. Pass --llm codex|claude|fake to validate llm_judge specs.",
+    "passes_bar": false,
+    "tnr": 0.0,
+    "tpr": 0.0
+  }
+]

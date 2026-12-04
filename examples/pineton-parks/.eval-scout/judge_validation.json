@@ -1,6 +1,7 @@
 [
   {
     "below_n": true,
+    "disagreements": [],
     "eval_id": "invented_hours_assert",
     "n": 4,
     "n_negative": 2,
@@ -12,6 +13,7 @@
   },
   {
     "below_n": true,
+    "disagreements": [],
     "eval_id": "missed_permit_assert",
     "n": 3,
     "n_negative": 2,

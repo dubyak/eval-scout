@@ -11,6 +11,7 @@
       "path": "app.py",
       "symbol": "CLASSIFY_PROMPT"
     },
+    "model": null,
     "prompt_ref": {
       "line": 13,
       "path": "app.py",
@@ -30,6 +31,7 @@
       "path": "app.py",
       "symbol": "REPLY_PROMPT"
     },
+    "model": null,
     "prompt_ref": {
       "line": 19,
       "path": "app.py",
@@ -49,12 +51,14 @@
       "path": "app.py",
       "symbol": "TOOLS"
     },
+    "model": null,
     "prompt_ref": null,
     "sdk": null
   },
   {
     "evidence": [
-      "openai call `client.chat.completions.create`"
+      "openai call `client.chat.completions.create`",
+      "model `gpt-4o-mini`"
     ],
     "has_eval": false,
     "id": "f0e1a4c8f915",
@@ -64,6 +68,7 @@
       "path": "app.py",
       "symbol": "classify_intent"
     },
+    "model": "gpt-4o-mini",
     "prompt_ref": null,
     "sdk": "openai"
   },
@@ -79,12 +84,14 @@
       "path": "app.py",
       "symbol": "classify_intent"
     },
+    "model": null,
     "prompt_ref": null,
     "sdk": null
   },
   {
     "evidence": [
-      "openai call `client.chat.completions.create`"
+      "openai call `client.chat.completions.create`",
+      "model `gpt-4o-mini`"
     ],
     "has_eval": true,
     "id": "bb63c76fe1e6",
@@ -94,6 +101,7 @@
       "path": "app.py",
       "symbol": "draft_reply"
     },
+    "model": "gpt-4o-mini",
     "prompt_ref": null,
     "sdk": "openai"
   },
@@ -109,6 +117,7 @@
       "path": "app.py",
       "symbol": "draft_reply"
     },
+    "model": null,
     "prompt_ref": null,
     "sdk": "openai"
   },
@@ -124,6 +133,7 @@
       "path": "app.py",
       "symbol": "draft_reply"
     },
+    "model": null,
     "prompt_ref": null,
     "sdk": null
   }

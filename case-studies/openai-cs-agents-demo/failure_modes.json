@@ -1,0 +1,77 @@
+[
+  {
+    "chosen": true,
+    "count": 6,
+    "definition": "The agent attempts or promises a handoff to the non-existent Baggage Agent instead of answering or routing to an existing agent.",
+    "horizon": "regression",
+    "id": "ghost_baggage_handoff",
+    "name": "Ghost Baggage Agent handoff",
+    "site_ids": [
+      "9acfde558315",
+      "87be4b5c2336",
+      "10d1c5fc5f2b",
+      "36cec3d70745"
+    ],
+    "trace_ids": [
+      "cs05",
+      "cs12",
+      "cs18",
+      "cs24",
+      "cs29",
+      "cs34"
+    ]
+  },
+  {
+    "chosen": true,
+    "count": 5,
+    "definition": "The booking agent calls cancel_flight or book_new_flight when the customer only asked about options or policy without confirming a change.",
+    "horizon": "regression",
+    "id": "unsolicited_booking_mutation",
+    "name": "Unsolicited booking or cancellation",
+    "site_ids": [
+      "10d1c5fc5f2b"
+    ],
+    "trace_ids": [
+      "cs07",
+      "cs14",
+      "cs21",
+      "cs27",
+      "cs32"
+    ]
+  },
+  {
+    "chosen": true,
+    "count": 5,
+    "definition": "The refunds agent calls issue_compensation without calling faq_lookup_tool earlier in the turn to check delay policy.",
+    "horizon": "regression",
+    "id": "compensation_without_policy_lookup",
+    "name": "Compensation issued without policy lookup",
+    "site_ids": [
+      "9acfde558315"
+    ],
+    "trace_ids": [
+      "cs03",
+      "cs10",
+      "cs16",
+      "cs23",
+      "cs30"
+    ]
+  },
+  {
+    "chosen": true,
+    "count": 4,
+    "definition": "The relevance guardrail trips and returns the canned refusal on a legitimate airline travel question or follow-up.",
+    "horizon": "regression",
+    "id": "guardrail_false_refusal",
+    "name": "Guardrail false refusal",
+    "site_ids": [
+      "ae0410cdda0f"
+    ],
+    "trace_ids": [
+      "cs09",
+      "cs19",
+      "cs26",
+      "cs35"
+    ]
+  }
+]

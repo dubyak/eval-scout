@@ -1,0 +1,44 @@
+[
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "refunds_compensation_agent calls issue_compensation without consulting faq_lookup_tool for delay policy first.",
+    "site_id": "9acfde558315"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "refunds_compensation_agent promises a handoff to a Baggage Agent that does not exist in agents.py.",
+    "site_id": "9acfde558315"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "booking_cancellation_agent calls cancel_flight or book_new_flight when the customer only asked about options.",
+    "site_id": "10d1c5fc5f2b"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": false,
+    "failure": "cancel_flight raises an AssertionError when flight_number is missing from context.",
+    "site_id": "10d1c5fc5f2b"
+  },
+  {
+    "check_kind": "code",
+    "confirmed": true,
+    "failure": "seat_special_services_agent tells the customer it is handing off to the non-existent Baggage Agent.",
+    "site_id": "87be4b5c2336"
+  },
+  {
+    "check_kind": "judge",
+    "confirmed": false,
+    "failure": "seat_special_services_agent assigns a standard seat instead of a front-row medical seat when requested.",
+    "site_id": "87be4b5c2336"
+  },
+  {
+    "check_kind": "judge",
+    "confirmed": true,
+    "failure": "relevance_guardrail falsely blocks legitimate airline travel follow-ups such as hotel voucher or seat questions.",
+    "site_id": "ae0410cdda0f"
+  }
+]

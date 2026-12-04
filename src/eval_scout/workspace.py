@@ -69,3 +69,34 @@ class Workspace:
         target = self.path(name)
         target.write_text(text, encoding="utf-8")
         return target
+
+    def exists(self, name: str) -> bool:
+        return self.path(name).exists()
+
+    @property
+    def cache_dir(self) -> Path:
+        return self.root / ".cache"
+
+    def cache_get(self, key: str) -> object | None:
+        safe = "".join(ch for ch in key if ch.isalnum() or ch in {"-", "_"})
+        if not safe:
+            return None
+        target = self.cache_dir / f"{safe}.json"
+        if not target.exists():
+            return None
+        try:
+            return json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    def cache_set(self, key: str, value: object) -> Path:
+        safe = "".join(ch for ch in key if ch.isalnum() or ch in {"-", "_"})
+        if not safe:
+            raise ValueError("Invalid cache key")
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        target = self.cache_dir / f"{safe}.json"
+        target.write_text(
+            json.dumps(value, indent=2, sort_keys=True, ensure_ascii=True) + "\n",
+            encoding="utf-8",
+        )
+        return target

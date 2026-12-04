@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eval Scout Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 1040px; margin: 32px auto; padding: 0 20px; color: #1b1a18; background: #f8f6f2; }
+  h1, h2 { letter-spacing: -0.01em; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dfd9cd; margin-bottom: 24px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ece7dd; font-size: 14px; vertical-align: top; }
+  th { background: #f2eee6; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5e584f; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .ok { background: #e6f4ec; color: #17683e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+  .bad { background: #fce8e6; color: #b42318; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+  .note { font-size: 12px; color: #6b655c; margin-top: 4px; }
+  .summary { display: flex; gap: 16px; margin-bottom: 20px; font-size: 14px; }
+  .stat { background: #fff; border: 1px solid #dfd9cd; border-radius: 8px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<h1>Eval Scout Report</h1>
+<div class="summary">
+  <div class="stat"><strong>30</strong> AI sites</div>
+  <div class="stat"><strong>48</strong> labeled traces</div>
+  <div class="stat"><strong>4</strong> failure modes</div>
+  <div class="stat"><strong>4</strong> validated evals</div>
+</div>
+<h2>Top Ranked Sites</h2>
+<table><thead><tr><th>Score</th><th>Symbol</th><th>Kind</th><th>Location</th><th>Why</th></tr></thead><tbody><tr><td>12.0</td><td><code>refunds_compensation_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:133</code></td><td>user-facing, writes state, unpinned model, no eval, 8 caller references</td></tr><tr><td>11.5</td><td><code>seat_special_services_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:49</code></td><td>user-facing, writes state, unpinned model, no eval, 7 caller references</td></tr><tr><td>11.5</td><td><code>booking_cancellation_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:106</code></td><td>user-facing, writes state, unpinned model, no eval, 7 caller references</td></tr><tr><td>9.0</td><td><code>triage_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:158</code></td><td>user-facing, unpinned model, no eval, 12 caller references</td></tr><tr><td>8.5</td><td><code>faq_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:143</code></td><td>user-facing, unpinned model, no eval, 7 caller references</td></tr><tr><td>8.0</td><td><code>flight_information_agent</code></td><td>llm_call</td><td><code>python-backend/airline/agents.py:77</code></td><td>user-facing, unpinned model, no eval, 6 caller references</td></tr><tr><td>7.5</td><td><code>get_trip_details</code></td><td>tool</td><td><code>python-backend/airline/tools.py:48</code></td><td>user-facing, writes state, no eval, 1 caller reference</td></tr><tr><td>7.5</td><td><code>update_seat</code></td><td>tool</td><td><code>python-backend/airline/tools.py:78</code></td><td>user-facing, writes state, no eval, 1 caller reference</td></tr><tr><td>7.5</td><td><code>flight_status_tool</code></td><td>tool</td><td><code>python-backend/airline/tools.py:93</code></td><td>user-facing, writes state, no eval, 1 caller reference</td></tr><tr><td>7.5</td><td><code>book_new_flight</code></td><td>tool</td><td><code>python-backend/airline/tools.py:208</code></td><td>user-facing, writes state, no eval, 1 caller reference</td></tr></tbody></table>
+<h2>Failure Modes</h2>
+<table><thead><tr><th>ID</th><th>Count</th><th>Horizon</th><th>Chosen</th><th>Definition</th></tr></thead><tbody><tr><td><code>ghost_baggage_handoff</code></td><td>6</td><td>regression</td><td>yes</td><td>The agent attempts or promises a handoff to the non-existent Baggage Agent instead of answering or routing to an existing agent.</td></tr><tr><td><code>unsolicited_booking_mutation</code></td><td>5</td><td>regression</td><td>yes</td><td>The booking agent calls cancel_flight or book_new_flight when the customer only asked about options or policy without confirming a change.</td></tr><tr><td><code>compensation_without_policy_lookup</code></td><td>5</td><td>regression</td><td>yes</td><td>The refunds agent calls issue_compensation without calling faq_lookup_tool earlier in the turn to check delay policy.</td></tr><tr><td><code>guardrail_false_refusal</code></td><td>4</td><td>regression</td><td>yes</td><td>The relevance guardrail trips and returns the canned refusal on a legitimate airline travel question or follow-up.</td></tr></tbody></table>
+<h2>Eval Validation (Holdout)</h2>
+<table><thead><tr><th>Eval</th><th>Kind</th><th>TPR (fail n)</th><th>TNR (pass n)</th><th>Status</th><th>Disagreements</th></tr></thead><tbody><tr><td><code>ghost_baggage_handoff_assert</code></td><td>code_assert</td><td>66.7% (3)</td><td>100.0% (9)</td><td><span class="bad">NOT VALIDATED</span><div class='note'>Sample too small to clear the bar (need 20 per class; got 3 failures and 9 passes).</div></td><td><code>cs44 (FN)</code></td></tr><tr><td><code>unsolicited_booking_mutation_assert</code></td><td>code_assert</td><td>100.0% (2)</td><td>100.0% (10)</td><td><span class="bad">NOT VALIDATED</span><div class='note'>Sample too small to clear the bar (need 20 per class; got 2 failures and 10 passes).</div></td><td><code>none</code></td></tr><tr><td><code>compensation_without_policy_lookup_assert</code></td><td>code_assert</td><td>100.0% (2)</td><td>100.0% (10)</td><td><span class="bad">NOT VALIDATED</span><div class='note'>Sample too small to clear the bar (need 20 per class; got 2 failures and 10 passes).</div></td><td><code>none</code></td></tr><tr><td><code>guardrail_false_refusal_judge</code></td><td>llm_judge</td><td>0.0% (0)</td><td>0.0% (0)</td><td><span class="bad">NOT VALIDATED</span><div class='note'>No LLM backend provided. Pass --llm codex|claude|fake to validate llm_judge specs.</div></td><td><code>none</code></td></tr></tbody></table>
+</body>
+</html>

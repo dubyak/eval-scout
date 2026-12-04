@@ -36,6 +36,14 @@ def from_dict(model: type, data: Any) -> Any:
         if not isinstance(data, list):
             raise ValueError("Expected a list")
         return [from_dict(inner, item) for item in data]
+    if origin is dict:
+        if not isinstance(data, dict):
+            raise ValueError("Expected an object")
+        args = get_args(model)
+        if len(args) == 2:
+            key_t, val_t = args
+            return {from_dict(key_t, k): from_dict(val_t, v) for k, v in data.items()}
+        return dict(data)
     if origin is not None and type(None) in get_args(model):
         present = [arg for arg in get_args(model) if arg is not type(None)]
         return from_dict(present[0], data) if present else data
@@ -67,6 +75,7 @@ class AISite:
     prompt_ref: CodeLoc | None = None
     has_eval: bool = False
     evidence: list[str] = field(default_factory=list)
+    model: str | None = None
 
 
 @dataclass
@@ -76,6 +85,7 @@ class RiskSignals:
     writes_state: bool
     output_parsed: bool
     untested: bool
+    unpinned_model: bool = False
 
 
 @dataclass
@@ -111,6 +121,7 @@ class Label:
     tags: list[str]
     split: str
     annotator: str
+    mode_labels: dict[str, bool] = field(default_factory=dict)
 
 
 @dataclass
@@ -147,3 +158,4 @@ class JudgeValidation:
     n_negative: int = 0
     below_n: bool = False
     note: str = ""
+    disagreements: list[str] = field(default_factory=list)

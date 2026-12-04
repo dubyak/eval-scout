@@ -1,0 +1,526 @@
+[
+  {
+    "evidence": [
+      "prompt template `seat_services_instructions`"
+    ],
+    "has_eval": false,
+    "id": "80d4d5fcd9db",
+    "kind": "prompt",
+    "loc": {
+      "line": 28,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "seat_services_instructions"
+    },
+    "model": null,
+    "prompt_ref": {
+      "line": 28,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "seat_services_instructions"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`",
+      "uses prompt `seat_services_instructions`"
+    ],
+    "has_eval": false,
+    "id": "87be4b5c2336",
+    "kind": "llm_call",
+    "loc": {
+      "line": 49,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "seat_special_services_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": {
+      "line": 28,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "seat_services_instructions"
+    },
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "prompt template `flight_information_instructions`"
+    ],
+    "has_eval": false,
+    "id": "cb1edbb9e110",
+    "kind": "prompt",
+    "loc": {
+      "line": 59,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "flight_information_instructions"
+    },
+    "model": null,
+    "prompt_ref": {
+      "line": 59,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "flight_information_instructions"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`",
+      "uses prompt `flight_information_instructions`"
+    ],
+    "has_eval": false,
+    "id": "ba114a48c292",
+    "kind": "llm_call",
+    "loc": {
+      "line": 77,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "flight_information_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": {
+      "line": 59,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "flight_information_instructions"
+    },
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "prompt template `booking_cancellation_instructions`"
+    ],
+    "has_eval": false,
+    "id": "193e808f28a7",
+    "kind": "prompt",
+    "loc": {
+      "line": 87,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "booking_cancellation_instructions"
+    },
+    "model": null,
+    "prompt_ref": {
+      "line": 87,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "booking_cancellation_instructions"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`",
+      "uses prompt `booking_cancellation_instructions`"
+    ],
+    "has_eval": false,
+    "id": "10d1c5fc5f2b",
+    "kind": "llm_call",
+    "loc": {
+      "line": 106,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "booking_cancellation_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": {
+      "line": 87,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "booking_cancellation_instructions"
+    },
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "prompt template `refunds_compensation_instructions`"
+    ],
+    "has_eval": false,
+    "id": "2eacc04c72a1",
+    "kind": "prompt",
+    "loc": {
+      "line": 116,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "refunds_compensation_instructions"
+    },
+    "model": null,
+    "prompt_ref": {
+      "line": 116,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "refunds_compensation_instructions"
+    },
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`",
+      "uses prompt `refunds_compensation_instructions`"
+    ],
+    "has_eval": false,
+    "id": "9acfde558315",
+    "kind": "llm_call",
+    "loc": {
+      "line": 133,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "refunds_compensation_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": {
+      "line": 116,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "refunds_compensation_instructions"
+    },
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`"
+    ],
+    "has_eval": false,
+    "id": "b415dd1b596f",
+    "kind": "llm_call",
+    "loc": {
+      "line": 143,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "faq_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-5.2`"
+    ],
+    "has_eval": false,
+    "id": "36cec3d70745",
+    "kind": "llm_call",
+    "loc": {
+      "line": 158,
+      "path": "python-backend/airline/agents.py",
+      "symbol": "triage_agent"
+    },
+    "model": "gpt-5.2",
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-4.1-mini`"
+    ],
+    "has_eval": false,
+    "id": "971495059830",
+    "kind": "llm_call",
+    "loc": {
+      "line": 24,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "guardrail_agent"
+    },
+    "model": "gpt-4.1-mini",
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "structured output via response_format/response_model/output_type"
+    ],
+    "has_eval": false,
+    "id": "7279b7165e61",
+    "kind": "parser",
+    "loc": {
+      "line": 24,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "guardrail_agent"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Runner.run`"
+    ],
+    "has_eval": false,
+    "id": "ae0410cdda0f",
+    "kind": "llm_call",
+    "loc": {
+      "line": 44,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "relevance_guardrail"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "parses model output with `result.final_output_as`"
+    ],
+    "has_eval": false,
+    "id": "ea8ca2fd082d",
+    "kind": "parser",
+    "loc": {
+      "line": 49,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "relevance_guardrail"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "openai-agents call `Agent`",
+      "model `gpt-4.1-mini`"
+    ],
+    "has_eval": false,
+    "id": "e263bb283abc",
+    "kind": "llm_call",
+    "loc": {
+      "line": 60,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "jailbreak_guardrail_agent"
+    },
+    "model": "gpt-4.1-mini",
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "structured output via response_format/response_model/output_type"
+    ],
+    "has_eval": false,
+    "id": "2cdffafc27ad",
+    "kind": "parser",
+    "loc": {
+      "line": 60,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "jailbreak_guardrail_agent"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Runner.run`"
+    ],
+    "has_eval": false,
+    "id": "2d8b29b2ba25",
+    "kind": "llm_call",
+    "loc": {
+      "line": 82,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "jailbreak_guardrail"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "parses model output with `result.final_output_as`"
+    ],
+    "has_eval": false,
+    "id": "6ca761633c37",
+    "kind": "parser",
+    "loc": {
+      "line": 87,
+      "path": "python-backend/airline/guardrails.py",
+      "symbol": "jailbreak_guardrail"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": null
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "3543a19c22fb",
+    "kind": "tool",
+    "loc": {
+      "line": 17,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "faq_lookup_tool"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "f133f8c2fa89",
+    "kind": "tool",
+    "loc": {
+      "line": 48,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "get_trip_details"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "8f386e795b1d",
+    "kind": "tool",
+    "loc": {
+      "line": 78,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "update_seat"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "d1fd5b587372",
+    "kind": "tool",
+    "loc": {
+      "line": 93,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "flight_status_tool"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "73b404e62ea0",
+    "kind": "tool",
+    "loc": {
+      "line": 152,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "baggage_tool"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "97073979412f",
+    "kind": "tool",
+    "loc": {
+      "line": 168,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "get_matching_flights"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "8eb2dd921495",
+    "kind": "tool",
+    "loc": {
+      "line": 208,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "book_new_flight"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "4a1349734587",
+    "kind": "tool",
+    "loc": {
+      "line": 280,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "assign_special_service_seat"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "41b7a0301aec",
+    "kind": "tool",
+    "loc": {
+      "line": 303,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "issue_compensation"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "4c61927f5bbb",
+    "kind": "tool",
+    "loc": {
+      "line": 330,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "display_seat_map"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "@function_tool decorator"
+    ],
+    "has_eval": false,
+    "id": "23d09c2570f9",
+    "kind": "tool",
+    "loc": {
+      "line": 342,
+      "path": "python-backend/airline/tools.py",
+      "symbol": "cancel_flight"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  },
+  {
+    "evidence": [
+      "openai-agents call `Runner.run_streamed`"
+    ],
+    "has_eval": false,
+    "id": "b68ba6851fab",
+    "kind": "llm_call",
+    "loc": {
+      "line": 339,
+      "path": "python-backend/server.py",
+      "symbol": "respond"
+    },
+    "model": null,
+    "prompt_ref": null,
+    "sdk": "openai-agents"
+  }
+]

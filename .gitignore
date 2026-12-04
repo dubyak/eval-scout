@@ -5,6 +5,8 @@ __pycache__/
 .DS_Store
 *.egg-info/
 .mypy_cache/
+.eval-scout/.cache/
+
 .ruff_cache/
 .build/
 PLAN.md

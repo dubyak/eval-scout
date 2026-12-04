@@ -93,7 +93,7 @@ def main() -> int:
         if item.note:
             print(f"    {item.note}")
 
-    text = write_report(ws, sites, ranked, hypotheses, modes, specs, results, labels)
+    text = write_report(ws, sites, ranked, hypotheses, modes, specs, results, labels, traces=traces)
     print(f"Wrote {ws.path('EVALS.md')}")
     if "invented hours" not in text.lower() and "invented_hours" not in text:
         print("EVALS.md is missing invented hours", file=sys.stderr)

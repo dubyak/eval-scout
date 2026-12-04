@@ -107,22 +107,73 @@ def _looks_like_tool_schema(node: ast.AST) -> bool:
 def _decorator_names(node: ast.FunctionDef | ast.AsyncFunctionDef) -> list[str]:
     names = []
     for dec in node.decorator_list:
-        names.append(".".join(_attr_chain(dec)) or (dec.id if isinstance(dec, ast.Name) else ""))
+        target = dec.func if isinstance(dec, ast.Call) else dec
+        names.append(".".join(_attr_chain(target)) or (target.id if isinstance(target, ast.Name) else ""))
     return names
 
 
-def _classify_call(node: ast.Call) -> tuple[str, str] | None:
+def _collect_string_constants(tree: ast.AST) -> dict[str, str]:
+    consts: dict[str, str] = {}
+    for node in tree.body if isinstance(tree, ast.Module) else []:
+        if isinstance(node, ast.Assign):
+            val = _string_value(node.value)
+            if val is None:
+                continue
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    consts[target.id] = val
+    return consts
+
+
+def _collect_instruction_funcs(tree: ast.AST, rel: str) -> dict[str, CodeLoc]:
+    funcs: dict[str, CodeLoc] = {}
+    for node in tree.body if isinstance(tree, ast.Module) else []:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            lowered = node.name.lower()
+            if "instruction" in lowered or "prompt" in lowered:
+                funcs[node.name] = CodeLoc(path=rel, line=node.lineno, symbol=node.name)
+    return funcs
+
+
+def _imported_modules(tree: ast.AST) -> set[str]:
+    mods: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                mods.add(alias.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            mods.add(node.module.split(".")[0])
+    return mods
+
+
+def _is_agent_ctor(node: ast.Call) -> bool:
+    func = node.func
+    if isinstance(func, ast.Subscript):
+        func = func.value
+    chain = _attr_chain(func)
+    return bool(chain) and chain[-1] == "Agent"
+
+
+def _classify_call(node: ast.Call, imports: set[str] | None = None) -> tuple[str, str] | None:
     """Return (kind, sdk) or None."""
+    mods = imports or set()
+    if _is_agent_ctor(node) and ({"agents", "pydantic_ai"} & mods or any(kw.arg in {"instructions", "system_prompt", "tools"} for kw in node.keywords)):
+        sdk = "pydantic-ai" if "pydantic_ai" in mods else "openai-agents"
+        return "llm_call", sdk
     chain = _attr_chain(node.func)
     name = ".".join(chain)
     if not chain:
         return None
-    if chain[-1] == "create" and "completions" in chain:
+    if chain[-1] == "create" and ("completions" in chain or "responses" in chain):
         return "llm_call", "openai"
     if chain[-1] == "create" and "messages" in chain:
         return "llm_call", "anthropic"
     if name.endswith("litellm.completion") or (chain[-1] == "completion" and "litellm" in chain):
         return "llm_call", "litellm"
+    if chain[-1] in {"generate_content", "generate_content_stream"}:
+        return "llm_call", "google-genai"
+    if len(chain) >= 2 and chain[-2] == "Runner" and chain[-1] in {"run", "run_sync", "run_streamed"}:
+        return "llm_call", "openai-agents"
     if chain[-1] in {"invoke", "ainvoke"} and any(
         part.lower() in {"llm", "chatopenai", "chatanthropic", "chatmodel"} or "Chat" in part
         for part in chain
@@ -131,8 +182,35 @@ def _classify_call(node: ast.Call) -> tuple[str, str] | None:
     return None
 
 
+def _extract_model_kwarg(node: ast.Call, consts: dict[str, str] | None = None) -> str | None:
+    lookup = consts or {}
+    for kw in node.keywords:
+        if kw.arg == "model":
+            val = _string_value(kw.value)
+            if val:
+                return val
+            if isinstance(kw.value, ast.Name):
+                return lookup.get(kw.value.id, kw.value.id)
+    return None
+
+
 def _has_tools_kwarg(node: ast.Call) -> bool:
     return any(kw.arg == "tools" for kw in node.keywords if kw.arg)
+
+
+def _has_response_format_kwarg(node: ast.Call) -> bool:
+    return any(kw.arg in {"response_format", "response_model", "output_type"} for kw in node.keywords if kw.arg)
+
+
+def _assigned_symbol_for_line(tree: ast.AST, line: int) -> str | None:
+    for node in tree.body if isinstance(tree, ast.Module) else []:
+        if isinstance(node, ast.Assign):
+            end = getattr(node, "end_lineno", node.lineno) or node.lineno
+            if node.lineno <= line <= end:
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        return target.id
+    return None
 
 
 def _mentions_in_source(path: Path, symbol: str) -> bool:
@@ -143,24 +221,55 @@ def _mentions_in_source(path: Path, symbol: str) -> bool:
     return symbol in text
 
 
+EVAL_MARKERS = ("eval_scout", "promptfoo", "deepeval", "failure_mode", "detects_", "llm_judge")
+
+
+def _is_eval_file(path: Path, repo: Path) -> bool:
+    rel = path.relative_to(repo)
+    parts = {p.lower() for p in rel.parts[:-1]}
+    name = path.name.lower()
+    if "evals" in parts or "eval" in parts:
+        return True
+    if "eval" in name or "promptfoo" in name:
+        return True
+    if "test" in parts or "tests" in parts or name.startswith("test_") or ".test." in name or ".spec." in name:
+        try:
+            text = path.read_text(encoding="utf-8").lower()
+        except OSError:
+            return False
+        return any(marker in text for marker in EVAL_MARKERS)
+    return False
+
+
 def _eval_files(repo: Path) -> list[Path]:
-    files = []
-    for path in iter_python_files(repo):
+    files: list[Path] = []
+    exts = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".yaml", ".yml", ".json"}
+    for path in repo.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in exts:
+            continue
         rel = path.relative_to(repo)
-        parts = {p.lower() for p in rel.parts}
-        name = path.name.lower()
-        if "test" in parts or name.startswith("test_") or name.endswith("_test.py") or "evals" in parts:
+        if any(part in SKIP_DIRS or part.startswith(".") for part in rel.parts[:-1]):
+            continue
+        if _is_eval_file(path, repo):
             files.append(path)
-    return files
+    return sorted(files)
 
 
 def scan(repo: str | Path) -> list[AISite]:
+    from eval_scout.scan_ts import scan_ts
+
     root = Path(repo).resolve()
     sites: list[AISite] = []
     eval_files = _eval_files(root)
 
     def linked_eval(symbol: str | None, prompt_name: str | None) -> bool:
-        needles = [item for item in (symbol, prompt_name) if item]
+        needles = []
+        for item in (symbol, prompt_name):
+            if not item:
+                continue
+            needles.append(item)
+            if "." in item:
+                needles.append(item.split(".")[0])
         if not needles:
             return False
         for path in eval_files:
@@ -169,24 +278,58 @@ def scan(repo: str | Path) -> list[AISite]:
                     return True
         return False
 
+    # Pass 1: parse Python files and discover 1-level LLM wrapper functions
+    parsed: list[tuple[Path, str, ast.AST]] = []
+    wrapper_fns: dict[str, str] = {}
     for path in iter_python_files(root):
         rel = path.relative_to(root).as_posix()
+        if _is_eval_file(path, root):
+            continue
         try:
             source = path.read_text(encoding="utf-8")
             tree = ast.parse(source, filename=rel)
         except (OSError, SyntaxError):
             continue
+        parsed.append((path, rel, tree))
+        for node in tree.body if isinstance(tree, ast.Module) else []:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                calls = [c for c in ast.walk(node) if isinstance(c, ast.Call)]
+                sdks = [res[1] for c in calls if (res := _classify_call(c))]
+                has_parser = any(
+                    _attr_chain(c.func)[-1:] in (["loads"], ["load"], ["model_validate"], ["parse_obj"])
+                    for c in calls
+                )
+                if sdks and not has_parser and len(node.body) <= 3:
+                    wrapper_fns[node.name] = sdks[0]
+
+    for path, rel, tree in parsed:
+        imports = _imported_modules(tree)
+        consts = _collect_string_constants(tree)
         prompts = _collect_prompts(tree, rel)
+        prompts.update(_collect_instruction_funcs(tree, rel))
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
-                classified = _classify_call(node)
+                classified = _classify_call(node, imports)
+                via_wrapper = False
+                if classified is None:
+                    cname = _call_name(node).split(".")[-1]
+                    if cname in wrapper_fns:
+                        fn_now = _function_for_line(tree, node.lineno)
+                        if fn_now is None or fn_now.name != cname:
+                            classified = ("llm_call", wrapper_fns[cname])
+                            via_wrapper = True
                 if classified:
                     kind, sdk = classified
                     fn = _function_for_line(tree, node.lineno)
-                    symbol = fn.name if fn else None
+                    symbol = fn.name if fn else _assigned_symbol_for_line(tree, node.lineno)
                     prompt_ref = None
-                    evidence = [f"{sdk} call `{_call_name(node)}`"]
+                    model = _extract_model_kwarg(node, consts)
+                    call_str = "Agent" if _is_agent_ctor(node) else _call_name(node)
+                    label = f"wrapper `{call_str}`" if via_wrapper else f"`{call_str}`"
+                    evidence = [f"{sdk} call {label}"]
+                    if model:
+                        evidence.append(f"model `{model}`")
                     for child in ast.walk(node):
                         if isinstance(child, ast.Name) and child.id in prompts:
                             prompt_ref = prompts[child.id]
@@ -201,9 +344,10 @@ def scan(repo: str | Path) -> list[AISite]:
                             prompt_ref=prompt_ref,
                             has_eval=linked_eval(symbol, prompt_ref.symbol if prompt_ref else None),
                             evidence=evidence,
+                            model=model,
                         )
                     )
-                    if _has_tools_kwarg(node) and symbol:
+                    if _has_tools_kwarg(node) and symbol and not _is_agent_ctor(node):
                         tool_id = site_id(rel, symbol, "tool")
                         sites.append(
                             AISite(
@@ -216,22 +360,34 @@ def scan(repo: str | Path) -> list[AISite]:
                                 evidence=["call passes a tools= argument"],
                             )
                         )
-                for kw in node.keywords:
-                    if kw.arg == "tools":
-                        # already handled when this is an LLM call; skip bare
-                        pass
+                    if _has_response_format_kwarg(node) and symbol:
+                        parser_id = site_id(rel, symbol, "parser")
+                        sites.append(
+                            AISite(
+                                id=parser_id,
+                                kind="parser",
+                                loc=CodeLoc(path=rel, line=node.lineno, symbol=symbol),
+                                sdk=sdk,
+                                has_eval=linked_eval(symbol, None),
+                                evidence=["structured output via response_format/response_model/output_type"],
+                            )
+                        )
 
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if any(name == "tool" or name.endswith(".tool") for name in _decorator_names(node)):
+                dec_names = _decorator_names(node)
+                if any(
+                    name in {"tool", "function_tool"} or name.endswith(".tool") or name.endswith(".function_tool")
+                    for name in dec_names
+                ):
                     sid = site_id(rel, node.name, "tool")
                     sites.append(
                         AISite(
                             id=sid,
                             kind="tool",
                             loc=CodeLoc(path=rel, line=node.lineno, symbol=node.name),
-                            sdk=None,
+                            sdk="openai-agents" if any("function_tool" in n for n in dec_names) else None,
                             has_eval=linked_eval(node.name, None),
-                            evidence=["@tool decorator"],
+                            evidence=[f"@{next(n for n in dec_names if 'tool' in n)} decorator"],
                         )
                     )
 
@@ -262,7 +418,7 @@ def scan(repo: str | Path) -> list[AISite]:
             } or (
                 isinstance(node, ast.Call)
                 and _attr_chain(node.func)[-1:]
-                in (["loads"], ["load"], ["model_validate"], ["parse_obj"])
+                in (["loads"], ["load"], ["model_validate"], ["parse_obj"], ["final_output_as"])
             ):
                 fn = _function_for_line(tree, node.lineno)
                 # only record parser sites inside functions that also have an LLM call
@@ -270,7 +426,10 @@ def scan(repo: str | Path) -> list[AISite]:
                     continue
                 has_llm = False
                 for child in ast.walk(fn):
-                    if isinstance(child, ast.Call) and _classify_call(child):
+                    if isinstance(child, ast.Call) and (
+                        _classify_call(child, imports)
+                        or _call_name(child).split(".")[-1] in wrapper_fns
+                    ):
                         has_llm = True
                         break
                 if not has_llm:
@@ -321,6 +480,8 @@ def scan(repo: str | Path) -> list[AISite]:
                     evidence=[f"prompt template `{name}`"],
                 )
             )
+
+    sites.extend(scan_ts(root, linked_eval_fn=linked_eval))
 
     # Deduplicate by id, keep earliest line
     unique: dict[str, AISite] = {}

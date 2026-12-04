@@ -1,11 +1,11 @@
 ---
 name: eval-scout
-description: Use when starting eval work on an AI or LLM project, or when asked to add evals, find LLM call sites, or write an LLM judge. Scans a repo for AI sites, ranks blast radius, and requires a look at traces before writing evals.
+description: Use when starting eval work on an AI or LLM project, or when asked to add evals, find LLM call sites, or write an LLM judge. Scans Python and TypeScript repos for AI sites, ranks blast radius, and requires a look at traces before writing evals.
 ---
 
 # Eval Scout
 
-Scan first. Rank the risky sites. Write failure hypotheses as guesses. Then look at traces and labels. Only after that, write one eval per confirmed failure mode and check any judge against a held-out split.
+Scan first. Rank the risky sites. Write failure hypotheses as guesses. Then look at real traces and label them. Only after that, write one eval per confirmed failure mode, check every judge against a held-out split, and export runnable tests.
 
 Do not write evals from code review alone. Do not generate a generic helpfulness or coherence suite. Do not invent production traces.
 
@@ -15,45 +15,50 @@ Use it when the user wants to start evals on an LLM or agent project, find call 
 
 ## Required order
 
-1. **Scan.** Find LLM calls, prompts, tools, parsers, and retrieval calls. If this repo's helpers are available, run them. If the target project is TypeScript, v1 helpers will not scan it. Search the repo for model SDK calls yourself, write a site list, and still follow the rest of this order.
-2. **Rank.** Put user-facing, state-writing, parsed, and untested sites first. Show the reason in plain words.
-3. **Hypothesize.** List 3 to 6 concrete ways each top site could fail. Tag each as `code` (a rule can check it) or `judge` (it needs a human-like read). Mark every hypothesis as a guess until a labeled trace confirms it.
-4. **Collect traces.** Prefer existing traces. Plain JSONL is enough. Each trace needs `id`, `site_id` if known, `input`, `output`, and `meta`. If traces are synthesized, set `meta.synthetic` to true and say so. Do not call them production data. Aim for 50 to 100 traces later. A smaller labeled set is fine to start, and validation must flag a class with fewer than 20 examples.
-5. **Sample.** Draw a stratified sample across sites. Over-sample errors, retries, and long traces when those flags exist. Use a fixed seed so the sample is reproducible.
-6. **Annotate.** There is no web UI in v1. Help the user write a `labels.jsonl` file. Each row needs `trace_id`, `passed`, `note`, `tags`, `split` (`dev` or `holdout`), and `annotator`. Assign the split at labeling time, about 80/20. Cap the ask at about 60 traces. A pass/fail plus a short note is enough. Suggested tags may come from hypotheses, but the note should describe what actually happened.
-7. **Cluster.** Group notes into named failure modes. Each definition is one binary sentence. Record counts. The user chooses which modes to eval. Do not bundle several failures into one mode.
-8. **Draft.** One eval per chosen mode. Prefer a code assert when a rule can decide (schema, missing field, hours mismatch, forbidden tool arg). Otherwise write a binary judge prompt with a couple of pass and fail examples from the **dev** labels only. Tag `regression` when traces show the failure. Tag `frontier` only when you are writing ahead of evidence, and say so.
-9. **Validate.** Run each detector or judge on the **holdout** labels only. Report TPR and TNR, not accuracy alone. The default bar is TPR >= 0.8 and TNR >= 0.8. If either class has fewer than 20 examples, still report the rates, but mark the eval below the bar because the sample is too small. Never validate a judge on the labels used to write it.
-10. **Report.** Write `.eval-scout/EVALS.md` with sites, ranks, hypotheses (guess vs confirmed), failure modes, evals, validation, and gaps.
+1. **Scan.** Run `scan` to find LLM calls, prompts, tools, parsers, and retrieval calls across Python and TypeScript/JavaScript.
+2. **Rank.** Put user-facing, state-writing, parsed, unpinned-model, and untested sites first. Show the reason in plain words.
+3. **Hypothesize.** List 3 to 5 concrete ways each top site could fail. Tag each as `code` (a rule can check it) or `judge` (needs a human-like read). Every hypothesis starts `confirmed: false` until a labeled dev trace supports it.
+4. **Collect or import traces.** Prefer existing traces. Import JSONL or Arize Phoenix / OpenInference spans (from file or a local Phoenix server). If the app has no tracing yet, run `instrument` to print a copy-paste snippet without modifying app files. If traces are synthesized, set `meta.synthetic` to true and say so. Never call synthetic traces production data.
+5. **Sample.** Draw a deterministic stratified sample across sites, over-sampling errors, retries, and long traces.
+6. **Annotate.** Launch the local web annotator (`annotate`) so the user can triage traces with keyboard shortcuts (`p`/`f`, `1-6` tags, note, `j`/`k`). The annotator auto-saves to `.eval-scout/labels.jsonl` and assigns an 80/20 `dev`/`holdout` split at labeling time. Cap the ask at about 60 traces.
+7. **Cluster (dev only).** Group failed **dev** trace notes into named failure modes. Never read holdout labels during clustering. Each definition is one binary sentence. Record counts. The user chooses which modes to eval. Do not bundle several failures into one mode.
+8. **Holdout mode check.** Before validating multiple modes, use the annotator's **Holdout Mode Check** tab (`y`/`n` per chosen mode on holdout traces) so each eval has clean per-mode binary ground truth without cross-mode contamination.
+9. **Draft (dev only).** One eval per chosen mode. Prefer a `code_assert` when a rule can decide. Otherwise write a binary `llm_judge` prompt grounded only in **dev** pass/fail examples. Refuse `count == 0` unless `horizon == "frontier"`, and label frontier evals explicitly.
+10. **Validate (holdout only).** Run each detector or LLM judge on **holdout** labels only using per-mode ground truth. Report TPR, TNR, class counts, and disagreeing trace IDs. Default bar: TPR >= 0.8, TNR >= 0.8, and at least 20 examples per class. Never validate a judge on the labels used to write it.
+11. **Export and report.** Export to runnable `pytest` tests and `promptfooconfig.yaml`, stamping `# NOT VALIDATED` on any eval below bar. Write `.eval-scout/EVALS.md` and `.eval-scout/report.html`.
 
-## Helpers in this repo
+## CLI commands
 
-From the Eval Scout repository root, with no install step:
+From the Eval Scout repository root, with zero external dependencies:
 
 ```sh
-PYTHONPATH=src python3 -m eval_scout scan --repo PATH
-PYTHONPATH=src python3 -m eval_scout rank --repo PATH
-PYTHONPATH=src python3 -m eval_scout sample --repo PATH --traces PATH/traces.jsonl --n 60 --seed 42
-PYTHONPATH=src python3 -m eval_scout validate --repo PATH --labels PATH/labels.jsonl --traces PATH/traces.jsonl
-PYTHONPATH=src python3 -m eval_scout report --repo PATH
+PYTHONPATH=src python3 -m eval_scout --repo PATH scan
+PYTHONPATH=src python3 -m eval_scout --repo PATH rank
+PYTHONPATH=src python3 -m eval_scout --repo PATH hypothesize --llm auto
+PYTHONPATH=src python3 -m eval_scout --repo PATH instrument
+PYTHONPATH=src python3 -m eval_scout --repo PATH import --file PATH/traces.jsonl
+PYTHONPATH=src python3 -m eval_scout --repo PATH import --phoenix-url http://localhost:6006 --project default
+PYTHONPATH=src python3 -m eval_scout --repo PATH sample --n 60 --seed 42
+PYTHONPATH=src python3 -m eval_scout --repo PATH annotate
+PYTHONPATH=src python3 -m eval_scout --repo PATH cluster --llm auto
+PYTHONPATH=src python3 -m eval_scout --repo PATH draft --llm auto
+PYTHONPATH=src python3 -m eval_scout --repo PATH validate --llm auto
+PYTHONPATH=src python3 -m eval_scout --repo PATH export --to pytest,promptfoo
+PYTHONPATH=src python3 -m eval_scout --repo PATH report
 ```
 
-`PATH` is the target project, not necessarily this repo. Artifacts land in `PATH/.eval-scout/`.
-
-When this repo is available, use the helpers for scan, rank, sample, validate, and report. You still write hypotheses, help with labels, cluster notes, and draft evals. Those steps are yours. The helpers do not call a model.
-
-A worked offline example lives at `examples/pineton-parks`. Run it with `PYTHONPATH=src python3 scripts/run_example.py`.
+`PATH` is the target project. Artifacts land in `PATH/.eval-scout/`. LLM stages shell out to your local `codex` or `claude` CLI with prompt-hash disk caching under `.eval-scout/.cache/`, or use `--llm fake` for offline dry-runs.
 
 ## Hard rules
 
-- Do not skip traces. If the user has no traces, help them import or record some, or label a clearly synthetic set. Then stop at annotation if they have not labeled yet.
+- Do not skip traces. If the user has no traces, import or record some, or label a clearly synthetic set, and stop at annotation until labels exist.
 - Do not use helpfulness, coherence, or other generic quality scores as the eval.
-- Hypotheses stay guesses until a trace confirms them.
+- Hypotheses stay guesses until a dev trace confirms them.
 - One failure mode per eval. Binary definitions only. No 1 to 5 scales.
-- Never validate a judge on the labels used to write it.
-- The default helper path does not need a paid API. Do not add one.
-- Do not edit the user's application code unless they ask. v1 has no `instrument --apply`.
+- Never read holdout labels in `cluster` or `draft`. Never validate a judge on `dev` labels.
+- No paid API keys required. Default LLM stages use local `codex` or `claude` CLI.
+- `instrument` is print-only. Never mutate application files unless the user explicitly asks.
 
-## What this skill does not do yet
+## Deferred for later
 
-No annotator UI, TypeScript scan, Phoenix or Langfuse importer, Promptfoo or DeepEval export, GitHub Action, or model-backed drafting. You can still follow the order without those features.
+DeepEval export, Langfuse importer, GitHub Action PR comments, and tree-sitter AST scanning.

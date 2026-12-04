@@ -61,7 +61,7 @@ class RankTest(unittest.TestCase):
             self.assertGreaterEqual(len(llm), 2)
             self.assertEqual(llm[0].site.loc.symbol, "draft_reply")
             self.assertIn("user-facing", llm[0].reason)
-            self.assertIn("writes a confirmation", llm[0].reason)
+            self.assertIn("writes state", llm[0].reason)
             self.assertGreater(llm[0].score, llm[1].score)
 
 

@@ -1,17 +1,19 @@
 [
   {
-    "reason": "user-facing, output parsed as JSON, writes a confirmation, 1 caller reference",
-    "score": 7.5,
+    "reason": "user-facing, output parsed, writes state, unpinned model, 1 caller reference",
+    "score": 8.5,
     "signals": {
       "fan_in": 1,
       "output_parsed": true,
+      "unpinned_model": true,
       "untested": false,
       "user_facing": true,
       "writes_state": true
     },
     "site": {
       "evidence": [
-        "openai call `client.chat.completions.create`"
+        "openai call `client.chat.completions.create`",
+        "model `gpt-4o-mini`"
       ],
       "has_eval": true,
       "id": "bb63c76fe1e6",
@@ -21,16 +23,18 @@
         "path": "app.py",
         "symbol": "draft_reply"
       },
+      "model": "gpt-4o-mini",
       "prompt_ref": null,
       "sdk": "openai"
     }
   },
   {
-    "reason": "user-facing, output parsed as JSON, writes a confirmation, 1 caller reference",
+    "reason": "user-facing, output parsed, writes state, 1 caller reference",
     "score": 7.5,
     "signals": {
       "fan_in": 1,
       "output_parsed": true,
+      "unpinned_model": false,
       "untested": false,
       "user_facing": true,
       "writes_state": true
@@ -47,16 +51,18 @@
         "path": "app.py",
         "symbol": "draft_reply"
       },
+      "model": null,
       "prompt_ref": null,
       "sdk": "openai"
     }
   },
   {
-    "reason": "user-facing, output parsed as JSON, writes a confirmation, 1 caller reference",
+    "reason": "user-facing, output parsed, writes state, 1 caller reference",
     "score": 7.5,
     "signals": {
       "fan_in": 1,
       "output_parsed": true,
+      "unpinned_model": false,
       "untested": false,
       "user_facing": true,
       "writes_state": true
@@ -73,23 +79,26 @@
         "path": "app.py",
         "symbol": "draft_reply"
       },
+      "model": null,
       "prompt_ref": null,
       "sdk": null
     }
   },
   {
-    "reason": "output parsed as JSON, no eval, 1 caller reference",
-    "score": 4.5,
+    "reason": "output parsed, unpinned model, no eval, 1 caller reference",
+    "score": 5.5,
     "signals": {
       "fan_in": 1,
       "output_parsed": true,
+      "unpinned_model": true,
       "untested": true,
       "user_facing": false,
       "writes_state": false
     },
     "site": {
       "evidence": [
-        "openai call `client.chat.completions.create`"
+        "openai call `client.chat.completions.create`",
+        "model `gpt-4o-mini`"
       ],
       "has_eval": false,
       "id": "f0e1a4c8f915",
@@ -99,16 +108,18 @@
         "path": "app.py",
         "symbol": "classify_intent"
       },
+      "model": "gpt-4o-mini",
       "prompt_ref": null,
       "sdk": "openai"
     }
   },
   {
-    "reason": "output parsed as JSON, no eval, 1 caller reference",
+    "reason": "output parsed, no eval, 1 caller reference",
     "score": 4.5,
     "signals": {
       "fan_in": 1,
       "output_parsed": true,
+      "unpinned_model": false,
       "untested": true,
       "user_facing": false,
       "writes_state": false
@@ -125,6 +136,7 @@
         "path": "app.py",
         "symbol": "classify_intent"
       },
+      "model": null,
       "prompt_ref": null,
       "sdk": null
     }
@@ -135,6 +147,7 @@
     "signals": {
       "fan_in": 2,
       "output_parsed": false,
+      "unpinned_model": false,
       "untested": true,
       "user_facing": false,
       "writes_state": false
@@ -151,6 +164,7 @@
         "path": "app.py",
         "symbol": "CLASSIFY_PROMPT"
       },
+      "model": null,
       "prompt_ref": {
         "line": 13,
         "path": "app.py",
@@ -165,6 +179,7 @@
     "signals": {
       "fan_in": 2,
       "output_parsed": false,
+      "unpinned_model": false,
       "untested": true,
       "user_facing": false,
       "writes_state": false
@@ -181,6 +196,7 @@
         "path": "app.py",
         "symbol": "REPLY_PROMPT"
       },
+      "model": null,
       "prompt_ref": {
         "line": 19,
         "path": "app.py",
@@ -195,6 +211,7 @@
     "signals": {
       "fan_in": 2,
       "output_parsed": false,
+      "unpinned_model": false,
       "untested": true,
       "user_facing": false,
       "writes_state": false
@@ -211,6 +228,7 @@
         "path": "app.py",
         "symbol": "TOOLS"
       },
+      "model": null,
       "prompt_ref": null,
       "sdk": null
     }
